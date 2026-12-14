@@ -1,0 +1,7 @@
+scripts
+testes
+sql
+.env*
+*.csv
+*.local.js
+previa-*.html

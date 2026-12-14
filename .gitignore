@@ -10,3 +10,14 @@ assets/proposta-sandubao/migous/*.jpeg
 assets/proposta-sandubao/migous/*.png
 assets/proposta-sandubao/tag/tag-nfc-original.jpeg
 assets/proposta-sandubao/avaliacoes/web/nova-europa-1.webp
+
+# Área de eventos
+node_modules/
+.env
+.env.local
+.env*.local
+.vercel
+*.csv
+*.local.js
+previa-*.html
+.env*

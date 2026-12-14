@@ -6,5 +6,7 @@ Disallow: /assets/casamentos/
 Disallow: /proposta-sandubao
 Disallow: /proposta-sandubao.html
 Disallow: /assets/proposta-sandubao/
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://graveno.com.br/sitemap.xml

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin de eventos | Graveno</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E0D0B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/ev/eventos.css?v=1">
+<link rel="stylesheet" href="/ev/admin.css?v=1">
+</head>
+<body class="ev adm">
+
+<!-- Entrada -->
+<main class="adm-login" id="tela-login" hidden>
+  <form class="ev-form adm-login-caixa" id="form-login">
+    <p class="ev-rotulo">Graveno</p>
+    <h1 class="ev-titulo">Admin de eventos</h1>
+    <label class="ev-campo"><span>Senha</span><input name="senha" type="password" autocomplete="current-password" required></label>
+    <p class="ev-erro" id="login-erro" role="alert" hidden></p>
+    <button class="ev-botao ev-botao--cheio" type="submit">Entrar</button>
+  </form>
+</main>
+
+<!-- Painel -->
+<div id="tela-painel" hidden>
+  <header class="adm-topo">
+    <a class="adm-marca" href="/eventos" target="_blank" rel="noopener">Graveno <small>eventos</small></a>
+    <nav class="adm-abas" role="tablist">
+      <button role="tab" data-aba="eventos" aria-selected="true">Eventos</button>
+      <button role="tab" data-aba="cadastros" aria-selected="false">Cadastros</button>
+      <button role="tab" data-aba="importar" aria-selected="false">Importar</button>
+    </nav>
+    <button class="adm-sair" id="sair" type="button">Sair</button>
+  </header>
+
+  <!-- Aba Eventos -->
+  <section class="adm-aba" id="aba-eventos">
+    <div class="adm-cabeca">
+      <h1 class="adm-h1">Eventos</h1>
+      <button class="ev-botao" id="novo-evento" type="button">Novo evento</button>
+    </div>
+    <div class="adm-lista" id="lista-eventos"></div>
+    <p class="adm-vazio" id="sem-eventos" hidden>Nenhum evento ainda. Clique em "Novo evento".</p>
+  </section>
+
+  <!-- Aba Cadastros -->
+  <section class="adm-aba" id="aba-cadastros" hidden>
+    <div class="adm-cabeca">
+      <h1 class="adm-h1">Cadastros</h1>
+      <div class="adm-linha">
+        <a class="ev-botao ev-botao--pequeno" id="csv-tudo" href="#">Baixar CSV</a>
+        <a class="ev-botao ev-botao--pequeno ev-botao--linha" id="csv-telefones" href="#">Baixar só telefones únicos</a>
+      </div>
+    </div>
+    <form class="adm-filtros" id="filtros">
+      <input class="ev-entrada" name="busca" type="search" placeholder="Buscar por nome ou telefone" aria-label="Buscar por nome ou telefone">
+      <select class="ev-entrada" name="evento" aria-label="Evento"><option value="">Todos os eventos</option></select>
+      <select class="ev-entrada" name="local" aria-label="Local"><option value="">Todos os locais</option></select>
+      <select class="ev-entrada" name="origem" aria-label="Origem"><option value="">Todas as origens</option></select>
+      <label class="adm-data"><span>De</span><input class="ev-entrada" name="de" type="date"></label>
+      <label class="adm-data"><span>Até</span><input class="ev-entrada" name="ate" type="date"></label>
+      <button class="ev-botao ev-botao--pequeno ev-botao--linha" type="reset">Limpar filtros</button>
+    </form>
+    <div class="adm-totais" id="totais"></div>
+    <div class="adm-tabela-caixa">
+      <table class="adm-tabela">
+        <thead><tr><th>Nome</th><th>Sobrenome</th><th>WhatsApp</th><th>E-mail</th><th>Evento</th><th>Origem</th><th>Data</th></tr></thead>
+        <tbody id="linhas-cadastros"></tbody>
+      </table>
+    </div>
+    <div class="adm-paginas">
+      <button class="ev-botao ev-botao--pequeno ev-botao--linha" id="pag-anterior" type="button">Anterior</button>
+      <span id="pag-info"></span>
+      <button class="ev-botao ev-botao--pequeno ev-botao--linha" id="pag-proxima" type="button">Próxima</button>
+    </div>
+  </section>
+
+  <!-- Aba Importar -->
+  <section class="adm-aba" id="aba-importar" hidden>
+    <div class="adm-cabeca"><h1 class="adm-h1">Importar contatos</h1></div>
+    <div class="adm-cartao">
+      <p class="adm-passo">1. Escolha o arquivo CSV</p>
+      <input class="ev-entrada" id="imp-arquivo" type="file" accept=".csv,text/csv,text/plain">
+      <div id="imp-etapas" hidden>
+        <p class="adm-passo">2. Diga qual coluna é o quê</p>
+        <div class="adm-mapa" id="imp-mapa"></div>
+        <p class="adm-passo">3. Confira a prévia</p>
+        <div class="adm-tabela-caixa"><table class="adm-tabela"><thead><tr><th>Nome</th><th>Sobrenome</th><th>E-mail</th><th>WhatsApp</th><th>Data</th></tr></thead><tbody id="imp-previa"></tbody></table></div>
+        <p class="adm-nota" id="imp-conta"></p>
+        <p class="adm-passo">4. Para onde vão esses contatos</p>
+        <div class="adm-mapa">
+          <label class="ev-campo"><span>Evento</span><select id="imp-evento"><option value="">Nenhum evento (só a origem)</option></select></label>
+          <label class="ev-campo"><span>Origem</span><input id="imp-origem" type="text" value="importado" maxlength="60"></label>
+        </div>
+        <p class="ev-erro" id="imp-erro" role="alert" hidden></p>
+        <button class="ev-botao" id="imp-gravar" type="button">Gravar contatos</button>
+        <p class="adm-nota" id="imp-resultado"></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Formulário de evento -->
+<dialog class="adm-dialogo" id="dialogo-evento">
+  <form class="ev-form" id="form-evento" novalidate>
+    <div class="adm-cabeca">
+      <h2 class="adm-h1" id="evento-titulo">Novo evento</h2>
+      <button class="adm-fechar" type="button" data-fechar aria-label="Fechar">Fechar</button>
+    </div>
+
+    <div id="evento-pronto" class="adm-pronto" hidden>
+      <p class="ev-rotulo">LP no ar</p>
+      <p class="adm-link" id="pronto-link"></p>
+      <div class="adm-linha">
+        <button class="ev-botao ev-botao--pequeno" type="button" id="pronto-copiar">Copiar link</button>
+        <a class="ev-botao ev-botao--pequeno ev-botao--linha" id="pronto-abrir" target="_blank" rel="noopener">Abrir LP</a>
+        <a class="ev-botao ev-botao--pequeno ev-botao--linha" id="pronto-qr">Baixar QR code</a>
+      </div>
+    </div>
+    <p class="adm-alerta" id="evento-aviso" hidden></p>
+
+    <div id="evento-capa" hidden>
+      <p class="adm-passo">Capa da LP (clique para trocar)</p>
+      <div class="adm-capas" id="capas"></div>
+      <div class="adm-linha">
+        <label class="ev-botao ev-botao--pequeno ev-botao--linha">Subir foto do computador<input id="capa-arquivo" type="file" accept="image/*" hidden></label>
+        <button class="ev-botao ev-botao--pequeno ev-botao--linha" type="button" id="capa-rebuscar">Buscar capa de novo no Drive</button>
+      </div>
+    </div>
+
+    <label class="ev-campo"><span>Nome do evento *</span><input name="nome" type="text" required maxlength="120" autocomplete="off"></label>
+    <div id="links"></div>
+    <button class="adm-mais" type="button" id="mais-link">Adicionar outro link (ex.: outro álbum)</button>
+    <div class="ev-dupla">
+      <label class="ev-campo"><span>Local</span><input name="local" type="text" list="locais" maxlength="120" autocomplete="off" placeholder="Escolha ou digite um novo"></label>
+      <label class="ev-campo"><span>Data</span><input name="data" type="date"></label>
+    </div>
+    <datalist id="locais"></datalist>
+    <label class="ev-campo"><span>Atrações</span><input name="atracoes" type="text" maxlength="300" autocomplete="off" placeholder="Ex.: Samba de Dom, Paulinho Sorriso"></label>
+    <div class="ev-dupla">
+      <label class="ev-campo"><span>Logo do evento</span><input name="logo" type="file" accept="image/*"><small class="adm-nota" id="logo-atual"></small></label>
+      <label class="ev-campo"><span>Flyer</span><input name="flyer" type="file" accept="image/*"><small class="adm-nota" id="flyer-atual"></small></label>
+    </div>
+    <div class="adm-cor">
+      <label class="ev-check"><input name="usar_cor" type="checkbox"><span>Usar cor de destaque própria (troca o laranja só nesta LP)</span></label>
+      <input name="cor" type="color" value="#F47B20" aria-label="Cor de destaque">
+    </div>
+    <p class="ev-erro" id="evento-erro" role="alert" hidden></p>
+    <button class="ev-botao ev-botao--cheio" type="submit" id="evento-salvar">Salvar e criar a LP</button>
+    <p class="adm-nota" id="evento-espera" hidden>Buscando a melhor foto no Drive. Pode levar até um minuto.</p>
+  </form>
+</dialog>
+
+<div class="adm-toast" id="toast" role="status" hidden></div>
+<script src="/ev/admin.js?v=1" defer></script>
+</body>
+</html>

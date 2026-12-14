@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fotos dos eventos | Graveno</title>
+<meta name="description" content="Encontre seu evento e receba as fotos oficiais. Cobertura Graveno em Campinas e região.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Graveno">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://graveno.com.br/eventos">
+<meta property="og:title" content="Fotos dos eventos | Graveno">
+<meta property="og:description" content="Encontre seu evento e receba as fotos oficiais. Cobertura Graveno em Campinas e região.">
+<meta property="og:image" content="https://graveno.com.br/assets/og/graveno-og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0D0B">
+<link rel="canonical" href="https://graveno.com.br/eventos">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/ev/fontes/MontserratAlternates-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ev/eventos.css?v=1">
+</head>
+<body class="ev" data-pagina="painel">
+
+<main>
+<section class="pn-topo" id="bloco-cadastro">
+  <div class="ev-miolo ev-miolo--estreito">
+    <a class="pn-marca" href="/" aria-label="Graveno, início">Graveno</a>
+    <p class="ev-rotulo">Fotos oficiais</p>
+    <h1 class="ev-titulo">Encontre as fotos do seu evento</h1>
+    <p class="ev-texto" style="margin-bottom:24px">Preencha uma vez e veja todos os eventos cobertos pela Graveno.</p>
+    <form class="ev-form" id="form-cadastro" novalidate>
+      <div class="ev-dupla">
+        <label class="ev-campo"><span>Nome</span><input name="nome" type="text" autocomplete="given-name" autocapitalize="words" required maxlength="80"></label>
+        <label class="ev-campo"><span>Sobrenome</span><input name="sobrenome" type="text" autocomplete="family-name" autocapitalize="words" required maxlength="120"></label>
+      </div>
+      <label class="ev-campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required maxlength="160"></label>
+      <label class="ev-campo"><span>WhatsApp com DDD</span><input name="telefone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(19) 99999-9999" required maxlength="20"></label>
+      <p class="ev-aviso">Confira o número. É por ele que a gente fala com você.</p>
+      <label class="ev-isca" aria-hidden="true">Site<input name="site" type="text" tabindex="-1" autocomplete="off"></label>
+      <label class="ev-check"><input name="consentimento" type="checkbox" required><span>Concordo em receber contato do local do evento e da Graveno, conforme a LGPD.</span></label>
+      <p class="ev-erro" id="form-erro" role="alert" hidden></p>
+      <button class="ev-botao ev-botao--cheio" type="submit">VER OS EVENTOS</button>
+      <p class="ev-legal">Seus dados são usados apenas para contato do local e da Graveno.</p>
+    </form>
+  </div>
+</section>
+
+<div id="bloco-lista" hidden>
+  <section class="pn-topo">
+    <div class="ev-miolo">
+      <a class="pn-marca" href="/" aria-label="Graveno, início">Graveno</a>
+      <p class="ev-rotulo">Fotos oficiais</p>
+      <h1 class="ev-titulo">Escolha seu evento</h1>
+      <div class="pn-filtros">
+        <input class="ev-entrada" id="busca" type="search" placeholder="Buscar pelo nome do evento" aria-label="Buscar pelo nome do evento" autocomplete="off">
+        <select class="ev-entrada" id="filtro-local" aria-label="Filtrar por local"><option value="">Todos os locais</option></select>
+      </div>
+    </div>
+  </section>
+  <div class="pn-grade" id="grade"></div>
+  <p class="pn-nada" id="nada" hidden>Nenhum evento com esse nome. Tente outra busca ou fale com a nossa equipe.</p>
+  <div class="pn-fim">
+    <a class="ev-botao ev-botao--linha" href="https://wa.me/5519993163220?text=Oi%2C%20n%C3%A3o%20encontrei%20meu%20evento%20na%20p%C3%A1gina%20de%20fotos%20da%20Graveno." target="_blank" rel="noopener">Não encontrou seu evento? Fale com a nossa equipe</a>
+  </div>
+</div>
+
+<section class="ev-secao ev-graveno">
+  <div class="ev-miolo">
+    <p class="ev-rotulo">Cobertura oficial: Graveno</p>
+    <h2 class="ev-titulo">Vídeos impossíveis de ignorar</h2>
+    <p class="ev-texto">A Graveno é uma produtora audiovisual de Campinas. A gente cobre eventos e faz vídeos impossíveis de ignorar para negócios locais.</p>
+    <div class="ev-acoes">
+      <a class="ev-botao" href="https://wa.me/5519993163220?text=Oi!%20Quero%20a%20Graveno%20no%20meu%20evento.%20Origem%3A%20painel_eventos." target="_blank" rel="noopener">Quero a Graveno no meu evento</a>
+      <a class="ev-botao ev-botao--linha" href="https://instagram.com/gravenobr" target="_blank" rel="noopener">@gravenobr</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ev-rodape">
+  <p>Fotos por <a href="/">Graveno</a></p>
+  <p>Campinas e região</p>
+</footer>
+
+<div class="pn-fixo">
+  <a class="ev-botao" href="https://wa.me/5519993163220?text=Oi%2C%20n%C3%A3o%20encontrei%20meu%20evento%20na%20p%C3%A1gina%20de%20fotos%20da%20Graveno." target="_blank" rel="noopener">Não encontrou seu evento? Fale com a nossa equipe</a>
+</div>
+<script src="/ev/eventos.js?v=1" defer></script>
+</body>
+</html>
