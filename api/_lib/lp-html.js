@@ -2,7 +2,7 @@
 // Nunca recebe os links das fotos: eles só chegam ao navegador pela API, depois do cadastro.
 const { esc, seloData, dataLonga, milhar, corValida, corTexto } = require("./util");
 
-const V = "1"; // versão dos arquivos estáticos (muda para furar o cache)
+const V = "2"; // versão dos arquivos estáticos (muda para furar o cache)
 const WHATS = "5519993163220";
 const SITE = "https://graveno.com.br";
 

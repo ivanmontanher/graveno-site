@@ -23,12 +23,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body.ev { margin: 0; background: var(--fundo); color: var(--texto); font: 500 17px/1.55 var(--fonte); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-.ev img { max-width: 100%; display: block; }
-.ev a { color: inherit; }
-.ev button, .ev input, .ev select, .ev textarea { font: inherit; color: inherit; }
+/* :where() mantém estas regras de base fracas, para as classes abaixo sempre ganharem */
+:where(.ev) img { max-width: 100%; display: block; }
+:where(.ev) a { color: inherit; }
+:where(.ev) :where(button, input, select, textarea) { font: inherit; color: inherit; }
 .ev :focus-visible { outline: 3px solid var(--acao); outline-offset: 3px; }
 .ev [hidden] { display: none !important; }
-.ev h1, .ev h2, .ev h3, .ev p { margin: 0; }
+:where(.ev) :where(h1, h2, h3, p) { margin: 0; }
 
 /* ───────── Topo em tela cheia ───────── */
 .ev-topo { position: relative; min-height: 100svh; display: flex; align-items: flex-end; justify-content: center; text-align: center; isolation: isolate; }
