@@ -173,6 +173,29 @@
   // ───────── Stories de divulgação ─────────
   // Desenhados aqui no navegador. A foto escolhida vale só para o story e não muda a capa da LP.
   var story = { eventoId: null, fotoUrl: null, foto: null, logoEvento: null, logoUrl: null, logoGraveno: null, vez: 0 };
+  // Logo escolhido no formulário e ainda não salvo: { img, url } de um arquivo novo, ou tirar = true
+  var logoNovo = { img: null, url: null, tirar: false };
+
+  // O logo que vale agora: o arquivo recém-escolhido, nenhum (se mandou tirar) ou o já salvo
+  function logoDaVez() {
+    if (logoNovo.img) return logoNovo.img;
+    if (logoNovo.tirar) return null;
+    return story.logoEvento;
+  }
+
+  function mostrarLogo() {
+    var e = estado.editando, caixa = limpar($("logo-previa"));
+    var src = logoNovo.url || (!logoNovo.tirar && e && e.logo) || "";
+    if (src) { var i = el("img"); i.src = src; i.alt = ""; caixa.appendChild(i); }
+    else caixa.appendChild(el("span", null, "Sem logo: vai o nome"));
+    mostrar($("logo-tirar"), Boolean(src));
+  }
+
+  function zerarLogoNovo() {
+    if (logoNovo.url) URL.revokeObjectURL(logoNovo.url);
+    logoNovo = { img: null, url: null, tirar: false };
+    form.logo.value = "";
+  }
 
   function carregarImg(url) {
     return new Promise(function (ok) {
@@ -186,7 +209,7 @@
 
   function pintarStories() {
     var e = estado.editando; if (!e || !window.GravenoStories) return;
-    var dados = { nome: form.nome.value.trim() || e.nome, cor: form.usar_cor.checked ? form.cor.value : "", foto: story.foto, logoEvento: story.logoEvento, logoGraveno: story.logoGraveno, pos: Number($("story-pos").value) / 100 };
+    var dados = { nome: form.nome.value.trim() || e.nome, cor: form.usar_cor.checked ? form.cor.value : "", foto: story.foto, logoEvento: logoDaVez(), logoGraveno: story.logoGraveno, pos: Number($("story-pos").value) / 100 };
     GravenoStories.desenhar($("story-1"), 1, dados);
     GravenoStories.desenhar($("story-2"), 2, dados);
   }
@@ -229,6 +252,26 @@
   }
 
   $("story-pos").addEventListener("input", pintarStories);
+  form.nome.addEventListener("input", pintarStories);
+  form.logo.addEventListener("change", function () {
+    var arq = form.logo.files[0]; if (!arq) return;
+    var url = URL.createObjectURL(arq), img = new Image();
+    img.onload = function () {
+      if (logoNovo.url) URL.revokeObjectURL(logoNovo.url);
+      logoNovo = { img: img, url: url, tirar: false };
+      mostrarLogo(); pintarStories();
+      avisar(estado.editando ? "Logo escolhido. Clique em Salvar para ir para a página." : "Logo escolhido");
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); form.logo.value = ""; avisar("Não consegui abrir essa imagem. Use PNG ou JPG."); };
+    img.src = url;
+  });
+  $("logo-tirar").addEventListener("click", function () {
+    var tinha = Boolean(estado.editando && estado.editando.logo);
+    zerarLogoNovo();
+    logoNovo.tirar = tinha;
+    mostrarLogo(); pintarStories();
+    if (tinha) avisar("Clique em Salvar para voltar a mostrar o nome");
+  });
   $("story-arquivo").addEventListener("change", function (ev) {
     var arq = ev.target.files[0]; if (!arq) return;
     var url = URL.createObjectURL(arq), img = new Image();
@@ -256,7 +299,7 @@
     desenharCapas(e);
     prepararStories(e);
     var aviso = $("evento-aviso"); aviso.textContent = e.aviso || ""; mostrar(aviso, Boolean(e.aviso));
-    $("logo-atual").textContent = e.logo ? "Já tem logo. Escolha outro arquivo para trocar." : "";
+    mostrarLogo();
     $("flyer-atual").textContent = e.flyer ? "Já tem flyer. Escolha outro arquivo para trocar." : "";
     carregarEventos();
   }
@@ -272,6 +315,7 @@
 
   function abrirEvento(e) {
     form.reset();
+    zerarLogoNovo();
     estado.editando = e || null;
     $("evento-titulo").textContent = e ? "Editar evento" : "Novo evento";
     $("evento-salvar").textContent = e ? "Salvar" : "Salvar e criar a LP";
@@ -285,7 +329,7 @@
       form.usar_cor.checked = Boolean(e.cor_destaque); if (e.cor_destaque) form.cor.value = e.cor_destaque;
       atualizarEditando(e); mostrarPronto(e);
     } else {
-      mostrar($("evento-aviso"), false); $("logo-atual").textContent = ""; $("flyer-atual").textContent = "";
+      mostrar($("evento-aviso"), false); $("flyer-atual").textContent = ""; mostrarLogo();
     }
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
@@ -311,10 +355,11 @@
       return api("salvar", {
         id: estado.editando ? estado.editando.id : null, nome: form.nome.value, local: form.local.value, data: form.data.value,
         atracoes: form.atracoes.value, cor_destaque: form.usar_cor.checked ? form.cor.value : "", links: links, logo: imgs[0], flyer: imgs[1],
+        remover_logo: logoNovo.tirar && !imgs[0],
       });
     }).then(function (r) {
       avisar(novo ? "LP criada" : "Evento salvo");
-      form.logo.value = ""; form.flyer.value = "";
+      zerarLogoNovo(); form.flyer.value = "";
       $("evento-titulo").textContent = "Editar evento"; $("evento-salvar").textContent = "Salvar";
       mostrar($("evento-capa"), true);
       atualizarEditando(r.evento); mostrarPronto(r.evento);

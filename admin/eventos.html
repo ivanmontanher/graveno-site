@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0E0D0B">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ev/eventos.css?v=3">
-<link rel="stylesheet" href="/ev/admin.css?v=3">
+<link rel="stylesheet" href="/ev/admin.css?v=4">
 </head>
 <body class="ev adm">
 
@@ -146,6 +146,17 @@
     </div>
 
     <label class="ev-campo"><span>Nome do evento *</span><input name="nome" type="text" required maxlength="120" autocomplete="off"></label>
+    <div class="ev-campo adm-logo">
+      <span>Logo do evento (opcional)</span>
+      <div class="adm-logo-caixa">
+        <div class="adm-logo-previa" id="logo-previa" aria-hidden="true"></div>
+        <div class="adm-logo-acoes">
+          <label class="ev-botao ev-botao--pequeno ev-botao--linha">Escolher logo<input name="logo" type="file" accept="image/png,image/webp,image/jpeg" hidden></label>
+          <button class="ev-botao ev-botao--pequeno ev-botao--linha" type="button" id="logo-tirar" hidden>Tirar logo</button>
+        </div>
+      </div>
+      <small class="adm-nota" id="logo-atual">Com logo, ele aparece no lugar do nome na página e nos stories. Sem logo, fica o nome. Prefira PNG com fundo transparente.</small>
+    </div>
     <div id="links"></div>
     <button class="adm-mais" type="button" id="mais-link">Adicionar outro link (ex.: outro álbum)</button>
     <div class="ev-dupla">
@@ -154,10 +165,7 @@
     </div>
     <datalist id="locais"></datalist>
     <label class="ev-campo"><span>Atrações</span><input name="atracoes" type="text" maxlength="300" autocomplete="off" placeholder="Ex.: Samba de Dom, Paulinho Sorriso"></label>
-    <div class="ev-dupla">
-      <label class="ev-campo"><span>Logo do evento</span><input name="logo" type="file" accept="image/*"><small class="adm-nota" id="logo-atual"></small></label>
-      <label class="ev-campo"><span>Flyer</span><input name="flyer" type="file" accept="image/*"><small class="adm-nota" id="flyer-atual"></small></label>
-    </div>
+    <label class="ev-campo"><span>Flyer</span><input name="flyer" type="file" accept="image/*"><small class="adm-nota" id="flyer-atual"></small></label>
     <div class="adm-cor">
       <label class="ev-check"><input name="usar_cor" type="checkbox"><span>Usar cor de destaque própria (troca o laranja só nesta LP)</span></label>
       <input name="cor" type="color" value="#F47B20" aria-label="Cor de destaque">
@@ -170,6 +178,6 @@
 
 <div class="adm-toast" id="toast" role="status" hidden></div>
 <script src="/ev/stories.js?v=3" defer></script>
-<script src="/ev/admin.js?v=3" defer></script>
+<script src="/ev/admin.js?v=4" defer></script>
 </body>
 </html>
