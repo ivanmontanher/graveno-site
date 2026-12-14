@@ -2,7 +2,7 @@
 // Nunca recebe os links das fotos: eles só chegam ao navegador pela API, depois do cadastro.
 const { esc, seloData, dataLonga, milhar, corValida, corTexto } = require("./util");
 
-const V = "2"; // versão dos arquivos estáticos (muda para furar o cache)
+const V = "3"; // versão dos arquivos estáticos (muda para furar o cache)
 const WHATS = "5519993163220";
 const SITE = "https://graveno.com.br";
 
@@ -61,18 +61,36 @@ function formulario(botao) {
 </form>`;
 }
 
+const LOGO = `<img src="/ev/graveno-branco.png?v=${V}" alt="Graveno" width="900" height="177">`;
+
+// Apresentação da Graveno: aparece em toda LP e no painel geral.
 function blocoGraveno(origem) {
   return `<section class="ev-secao ev-graveno">
   <div class="ev-miolo">
-    <p class="ev-rotulo">Cobertura oficial: Graveno</p>
-    <h2 class="ev-titulo">Vídeos impossíveis de ignorar</h2>
-    <p class="ev-texto">A Graveno é uma produtora audiovisual de Campinas. A gente cobre eventos e faz vídeos impossíveis de ignorar para negócios locais.</p>
+    <a class="ev-graveno-logo" href="${SITE}" aria-label="Graveno, ir para o site">${LOGO}</a>
+    <p class="ev-rotulo">Foto, vídeo e drone</p>
+    <h2 class="ev-titulo ev-titulo--grande">Cobertura completa para o seu evento</h2>
+    <p class="ev-texto">Show, torneio, inauguração, festa de fim de ano. Não tem segunda tomada. A Graveno chega antes e fica até o último take.</p>
+    <ul class="ev-pilares">
+      <li><b>01</b><h3>Foto e vídeo</h3><p>Equipe no local do começo ao fim, com câmera e áudio.</p></li>
+      <li><b>02</b><h3>Drone</h3><p>O plano aéreo que a maioria das equipes não consegue fazer.</p></li>
+      <li><b>03</b><h3>Página de fotos</h3><p>Seu evento ganha uma página como esta, pronta para divulgar.</p></li>
+    </ul>
     <div class="ev-acoes">
       <a class="ev-botao" href="${esc(wa(`Oi! Quero a Graveno no meu evento. Origem: ${origem}.`))}" target="_blank" rel="noopener">Quero a Graveno no meu evento</a>
-      <a class="ev-botao ev-botao--linha" href="https://instagram.com/gravenobr" target="_blank" rel="noopener">@gravenobr</a>
+      <a class="ev-botao ev-botao--linha" href="${SITE}">Conhecer a Graveno</a>
     </div>
+    <p class="ev-graveno-insta"><a href="https://instagram.com/gravenobr" target="_blank" rel="noopener">@gravenobr</a> no Instagram</p>
   </div>
 </section>`;
+}
+
+function rodape(extra) {
+  return `<footer class="ev-rodape">
+  <a class="ev-rodape-logo" href="${SITE}" aria-label="Graveno, ir para o site">${LOGO}</a>
+  <p>Fotos oficiais por Graveno</p>
+  <p class="ev-rodape-links"><a href="${SITE}">graveno.com.br</a>${extra || ""}<a href="${esc(wa("Oi! Quero falar com a equipe da Graveno."))}" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>`;
 }
 
 function blocoContato(mensagem) {
@@ -86,25 +104,24 @@ function blocoContato(mensagem) {
 </section>`;
 }
 
-// evento: { slug, nome, data, atracoes, logo_url, flyer_url, cor_destaque, qtd_fotos, local_nome, local_endereco }
+// evento: { slug, nome, data, atracoes, logo_url, flyer_url, cor_destaque, qtd_fotos }
+// O local do evento não aparece na página: a Graveno cobre eventos de vários lugares.
 // capa: { d, m, og } vindos de versoesCapa()
 function paginaEvento(evento, capa) {
   const nome = evento.nome;
-  const local = evento.local_nome || "";
   const selo = seloData(evento.data);
   const longa = dataLonga(evento.data);
   const atracoes = (evento.atracoes || "").trim();
   const cor = corValida(evento.cor_destaque);
   const fotos = Number(evento.qtd_fotos) > 0 ? `${milhar(evento.qtd_fotos)} fotos disponíveis` : "";
   const url = `${SITE}/eventos/${evento.slug}`;
-  const titulo = `Fotos de ${nome}${local ? " | " + local : ""}`;
-  const descricao = [`Receba as fotos oficiais de ${nome}`, local ? `no ${local}` : "", longa ? `em ${longa}` : ""].filter(Boolean).join(", ") + ". Cobertura Graveno.";
+  const titulo = `Fotos de ${nome} | Graveno`;
+  const descricao = [`Receba as fotos oficiais de ${nome}`, longa ? `em ${longa}` : ""].filter(Boolean).join(", ") + ". Cobertura Graveno.";
   const ogImagem = /^https?:/.test(capa.og) ? capa.og : SITE + capa.og;
 
   const marca = evento.logo_url
     ? `<h1 class="ev-logo"><img src="${esc(evento.logo_url)}" alt="${esc(nome)}" width="520" height="300"></h1>`
     : `<h1 class="ev-nome">${esc(nome)}</h1>`;
-  const linha = [local, atracoes].filter(Boolean);
 
   return `${cabecalho({ titulo, descricao, url, imagem: ogImagem, cor, indexar: false })}
 <body class="ev" data-pagina="lp" data-slug="${esc(evento.slug)}">
@@ -113,10 +130,11 @@ function paginaEvento(evento, capa) {
     <source media="(max-width: 700px)" srcset="${esc(capa.m)}">
     <img src="${esc(capa.d)}" alt="" fetchpriority="high" decoding="async">
   </picture>
+  <p class="ev-por"><span>Fotos oficiais por</span><a href="${SITE}" aria-label="Graveno, ir para o site">${LOGO}</a></p>
   <div class="ev-topo-conteudo">
     ${selo ? `<p class="ev-selo">${esc(selo)}</p>` : ""}
     ${marca}
-    ${linha.length ? `<p class="ev-linha">${linha.map((t, i) => `<span${i === 0 && local ? ' class="ev-local"' : ""}>${esc(t)}</span>`).join("")}</p>` : ""}
+    ${atracoes ? `<p class="ev-linha">${esc(atracoes)}</p>` : ""}
     <a class="ev-botao ev-desce" href="#fotos">Quero minhas fotos</a>
   </div>
 </header>
@@ -148,12 +166,7 @@ ${blocoGraveno("lp_" + evento.slug)}
 ${blocoContato(`Oi! Preciso de ajuda com as fotos do evento ${nome}.`)}
 </main>
 
-<footer class="ev-rodape">
-  ${local ? `<p class="ev-rodape-local">${esc(local)}</p>` : ""}
-  ${evento.local_endereco ? `<p>${esc(evento.local_endereco)}</p>` : ""}
-  <p>Fotos por <a href="/">Graveno</a></p>
-  <p><a href="/eventos">Ver todos os eventos</a></p>
-</footer>
+${rodape(`<a href="/eventos">Todos os eventos</a>`)}
 <script src="/ev/eventos.js?v=${V}" defer></script>
 </body>
 </html>`;
@@ -177,4 +190,4 @@ function paginaNaoEncontrada() {
 </html>`;
 }
 
-module.exports = { paginaEvento, paginaNaoEncontrada, formulario, blocoGraveno, wa, V };
+module.exports = { paginaEvento, paginaNaoEncontrada, formulario, blocoGraveno, rodape, wa, V };

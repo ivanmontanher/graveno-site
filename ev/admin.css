@@ -51,6 +51,14 @@
 .adm-cor input[type="color"] { flex: none; width: 56px; height: 44px; padding: 0; border: 2px solid var(--linha); border-radius: 10px; background: none; }
 .adm input[type="file"] { padding: 12px; font-size: 14px; font-weight: 500; }
 
+/* Stories */
+.adm-stories { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.adm-stories figure { margin: 0; display: grid; gap: 8px; }
+.adm-stories canvas { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--linha); background: var(--fundo-3); }
+.adm-story-ajuste { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--suave); }
+.adm-story-ajuste input { accent-color: var(--acao); width: 140px; }
+#evento-stories .adm-capas button { aspect-ratio: 3 / 4; }
+
 /* Cadastros */
 .adm-filtros { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
 .adm-filtros .ev-entrada { min-height: 48px; padding: 10px 14px; font-size: 15px; }

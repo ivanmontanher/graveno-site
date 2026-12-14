@@ -126,7 +126,6 @@
         a.setAttribute("aria-label", e.nome);
       } else a.appendChild(el("h2", "pn-card-nome", e.nome));
       var meta = el("p", "pn-card-meta");
-      if (e.local) meta.appendChild(el("span", "", e.local));
       var data = dataCard(e.data);
       if (data) meta.appendChild(el("span", "pn-card-data", data));
       if (meta.childNodes.length) a.appendChild(meta);

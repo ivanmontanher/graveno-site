@@ -110,6 +110,7 @@
       var acoes = el("div", "adm-evento-acoes");
       acoes.appendChild(botao("Copiar link", "", function () { copiar(linkLp(e.slug)); }));
       acoes.appendChild(botao("Editar", "ev-botao--linha", function () { abrirEvento(e); }));
+      acoes.appendChild(botao("Stories", "ev-botao--linha", function () { abrirEvento(e); $("evento-stories").scrollIntoView({ block: "start" }); }));
       acoes.appendChild(botao(e.publicado ? "Ocultar" : "Mostrar", "ev-botao--linha", function () {
         api("publicar", { id: e.id, publicado: !e.publicado }).then(function () { avisar(e.publicado ? "Evento oculto" : "Evento no ar"); carregarEventos(); }).catch(function (x) { avisar(x.message); });
       }));
@@ -169,9 +170,91 @@
     mostrar(caixa, e.alternativas.length > 0);
   }
 
+  // ───────── Stories de divulgação ─────────
+  // Desenhados aqui no navegador. A foto escolhida vale só para o story e não muda a capa da LP.
+  var story = { eventoId: null, fotoUrl: null, foto: null, logoEvento: null, logoUrl: null, logoGraveno: null, vez: 0 };
+
+  function carregarImg(url) {
+    return new Promise(function (ok) {
+      if (!url) return ok(null);
+      var i = new Image();
+      if (/^https?:/.test(url)) { i.crossOrigin = "anonymous"; url += (url.indexOf("?") < 0 ? "?" : "&") + "story=1"; }
+      i.onload = function () { ok(i); }; i.onerror = function () { ok(null); };
+      i.src = url;
+    });
+  }
+
+  function pintarStories() {
+    var e = estado.editando; if (!e || !window.GravenoStories) return;
+    var dados = { nome: form.nome.value.trim() || e.nome, cor: form.usar_cor.checked ? form.cor.value : "", foto: story.foto, logoEvento: story.logoEvento, logoGraveno: story.logoGraveno, pos: Number($("story-pos").value) / 100 };
+    GravenoStories.desenhar($("story-1"), 1, dados);
+    GravenoStories.desenhar($("story-2"), 2, dados);
+  }
+
+  function fotoDoStory(url, imgPronta) {
+    var vez = ++story.vez;
+    story.fotoUrl = url;
+    Array.prototype.forEach.call($("story-fotos").children, function (b) { b.setAttribute("aria-pressed", b.dataset.url === url ? "true" : "false"); });
+    return (imgPronta ? Promise.resolve(imgPronta) : carregarImg(url)).then(function (img) {
+      if (vez !== story.vez) return;
+      story.foto = img;
+      // Foto em pé: começa mostrando a parte de cima, onde costuma estar o rosto
+      $("story-pos").value = img && img.naturalHeight > img.naturalWidth ? 25 : 50;
+      pintarStories();
+    });
+  }
+
+  function prepararStories(e) {
+    mostrar($("evento-stories"), true);
+    var fotos = e.alternativas.length ? e.alternativas : [{ url: e.capa_url || "/ev/capa-padrao-d.webp", mini: e.capa }];
+    var caixa = limpar($("story-fotos"));
+    fotos.forEach(function (a) {
+      var b = el("button"); b.type = "button"; b.dataset.url = a.url;
+      var i = el("img"); i.src = a.mini; i.alt = "Usar esta foto no story"; i.loading = "lazy"; b.appendChild(i);
+      b.addEventListener("click", function () { fotoDoStory(a.url); });
+      caixa.appendChild(b);
+    });
+    var mesmo = story.eventoId === e.id;
+    story.eventoId = e.id;
+    var esperas = [GravenoStories.fontesProntas()];
+    if (!story.logoGraveno) esperas.push(carregarImg("/ev/graveno-branco.png?v=3").then(function (i) { story.logoGraveno = i; }));
+    if (!mesmo || story.logoUrl !== e.logo) { story.logoUrl = e.logo; story.logoEvento = null; esperas.push(carregarImg(e.logo).then(function (i) { if (story.logoUrl === e.logo) story.logoEvento = i; })); }
+    Promise.all(esperas).then(function () {
+      if (story.eventoId !== e.id) return;
+      // Mesmo evento: mantém a foto que já estava escolhida. Evento novo: começa pela capa.
+      if (mesmo && story.foto) { fotoDoStory(story.fotoUrl, story.foto); return; }
+      var inicial = fotos.filter(function (a) { return a.url === e.capa_url; })[0] || fotos[0];
+      fotoDoStory(inicial.url);
+    });
+  }
+
+  $("story-pos").addEventListener("input", pintarStories);
+  $("story-arquivo").addEventListener("change", function (ev) {
+    var arq = ev.target.files[0]; if (!arq) return;
+    var url = URL.createObjectURL(arq), img = new Image();
+    img.onload = function () { fotoDoStory("arquivo:" + arq.name, img); };
+    img.onerror = function () { avisar("Não consegui abrir essa imagem. Use JPG ou PNG."); };
+    img.src = url; ev.target.value = "";
+  });
+  document.querySelectorAll("[data-story]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var e = estado.editando; if (!e) return;
+      try {
+        $("story-" + b.dataset.story).toBlob(function (blob) {
+          if (!blob) return avisar("Não consegui gerar a imagem. Tente outra foto.");
+          var a = el("a"); a.href = URL.createObjectURL(blob); a.download = "story-" + b.dataset.story + "-" + e.slug + ".jpg";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          avisar("Story baixado");
+        }, "image/jpeg", 0.95);
+      } catch (x) { avisar("Não consegui gerar a imagem. Use uma foto do computador."); }
+    });
+  });
+
   function atualizarEditando(e) {
     estado.editando = e;
     desenharCapas(e);
+    prepararStories(e);
     var aviso = $("evento-aviso"); aviso.textContent = e.aviso || ""; mostrar(aviso, Boolean(e.aviso));
     $("logo-atual").textContent = e.logo ? "Já tem logo. Escolha outro arquivo para trocar." : "";
     $("flyer-atual").textContent = e.flyer ? "Já tem flyer. Escolha outro arquivo para trocar." : "";
@@ -193,7 +276,7 @@
     $("evento-titulo").textContent = e ? "Editar evento" : "Novo evento";
     $("evento-salvar").textContent = e ? "Salvar" : "Salvar e criar a LP";
     mostrar($("evento-erro"), false); mostrar($("evento-espera"), false);
-    mostrar($("evento-pronto"), false); mostrar($("evento-capa"), Boolean(e));
+    mostrar($("evento-pronto"), false); mostrar($("evento-capa"), Boolean(e)); mostrar($("evento-stories"), false);
     var links = limpar($("links"));
     (e && e.links.length ? e.links : [null]).forEach(function (l, i) { links.appendChild(linhaLink(l, i === 0)); });
     mostrarRotulos();

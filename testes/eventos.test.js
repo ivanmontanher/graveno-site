@@ -148,11 +148,13 @@ const capa = versoesCapa("https://img/capa-1-d.webp");
 
 test("LP completa", () => {
   const h = paginaEvento(completo, capa);
-  for (const trecho of ["NOV.22", "Arena Pontel Beach", "Samba de Dom", "1.300 fotos disponíveis", "QUERO MINHAS FOTOS", "FOTOS OFICIAIS".toLowerCase() && "Fotos oficiais", "Receba suas fotos",
-    "Seus dados são usados apenas para contato do local e da Graveno.", "Cobertura oficial: Graveno", "@gravenobr", "Quero a Graveno no meu evento", "Fotos por", "R. Heleni de Araújo Lalier, 67",
-    'property="og:image" content="https://img/capa-1-og.jpg"', "<title>Fotos de Baguncinha 22/11 | Arena Pontel Beach</title>", "--acao:#F0569A", "https://img/flyer.webp", "wa.me/5519993163220"]) {
+  for (const trecho of ["NOV.22", "Samba de Dom", "1.300 fotos disponíveis", "QUERO MINHAS FOTOS", "FOTOS OFICIAIS".toLowerCase() && "Fotos oficiais", "Receba suas fotos",
+    "Seus dados são usados apenas para contato do local e da Graveno.", "Cobertura completa para o seu evento", "/ev/graveno-branco.png", "@gravenobr", "Quero a Graveno no meu evento", "Conhecer a Graveno", "Fotos oficiais por",
+    'property="og:image" content="https://img/capa-1-og.jpg"', "<title>Fotos de Baguncinha 22/11 | Graveno</title>", "--acao:#F0569A", "https://img/flyer.webp", "wa.me/5519993163220"]) {
     assert.ok(h.includes(trecho), "falta: " + trecho);
   }
+  // O local e o endereço não aparecem na página
+  for (const fora of ["Arena Pontel Beach", "R. Heleni de Araújo Lalier"]) assert.ok(!h.includes(fora), "não devia aparecer: " + fora);
 });
 
 test("LP genérica: sem logo, flyer, atrações e data, sem buraco", () => {

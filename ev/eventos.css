@@ -41,8 +41,10 @@ body.ev { margin: 0; background: var(--fundo); color: var(--texto); font: 500 17
 .ev-selo { font-weight: 800; font-size: 15px; letter-spacing: .14em; background: var(--acao); color: var(--acao-texto); padding: 8px 16px; border-radius: 999px; }
 .ev-nome { font-weight: 800; font-size: clamp(40px, 11vw, 96px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 30px rgb(0 0 0 / .5); overflow-wrap: anywhere; }
 .ev-logo img { width: auto; height: auto; max-width: min(78vw, 520px); max-height: 38svh; object-fit: contain; filter: drop-shadow(0 6px 30px rgb(0 0 0 / .55)); }
-.ev-linha { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: clamp(16px, 4.4vw, 21px); color: var(--texto); text-shadow: 0 1px 14px rgb(0 0 0 / .7); }
-.ev-linha .ev-local { text-transform: uppercase; letter-spacing: .1em; font-size: .82em; }
+.ev-por { position: absolute; top: 0; left: 0; right: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(22px + env(safe-area-inset-top)) var(--gutter) 0; }
+.ev-por span { font-weight: 700; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--texto); text-shadow: 0 1px 12px rgb(0 0 0 / .8); }
+.ev-por img { width: clamp(132px, 34vw, 176px); height: auto; filter: drop-shadow(0 2px 14px rgb(0 0 0 / .6)); }
+.ev-linha { font-weight: 700; font-size: clamp(16px, 4.4vw, 21px); color: var(--texto); text-shadow: 0 1px 14px rgb(0 0 0 / .7); }
 .ev-desce { margin-top: 10px; }
 
 /* ───────── Seções ───────── */
@@ -54,7 +56,19 @@ body.ev { margin: 0; background: var(--fundo); color: var(--texto); font: 500 17
 .ev-texto { color: var(--suave); max-width: 52ch; font-size: 18px; }
 .ev-conta { font-weight: 700; color: var(--texto); margin-bottom: 22px; }
 .ev-fotos { padding-top: clamp(28px, 6vw, 56px); }
-.ev-graveno { background: var(--fundo-2); border-block: 1px solid var(--linha); }
+.ev-titulo--grande { font-size: clamp(36px, 10vw, 72px); line-height: 1; max-width: 14ch; }
+.ev-graveno { position: relative; isolation: isolate; overflow: hidden; background: var(--fundo-2); border-block: 1px solid var(--linha); }
+.ev-graveno::before { content: ""; position: absolute; z-index: -1; right: -30%; top: -40%; width: 90%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--acao) 26%, transparent), transparent); }
+.ev-graveno-logo { display: inline-block; margin-bottom: clamp(26px, 6vw, 44px); }
+.ev-graveno-logo img { width: clamp(190px, 52vw, 300px); height: auto; }
+.ev-graveno .ev-texto { font-size: clamp(18px, 4.6vw, 21px); }
+.ev-pilares { list-style: none; margin: clamp(30px, 7vw, 48px) 0 0; padding: 0; display: grid; gap: 12px; }
+.ev-pilares li { padding: 20px; border-radius: 18px; border: 1px solid var(--linha); background: rgb(14 13 11 / .55); }
+.ev-pilares b { display: block; font-weight: 800; font-size: 13px; letter-spacing: .2em; color: var(--acao); margin-bottom: 10px; }
+.ev-pilares h3 { font-weight: 800; font-size: 22px; line-height: 1.15; margin-bottom: 6px; }
+.ev-pilares p { color: var(--suave); font-size: 16px; }
+.ev-graveno-insta { margin-top: 20px; font-size: 15px; color: var(--seg); }
+.ev-graveno-insta a { font-weight: 800; color: var(--texto); }
 .ev-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .ev-flyer { padding-block: 0 clamp(56px, 11vw, 104px); }
 .ev-flyer img { width: 100%; height: auto; border-radius: var(--raio); border: 1px solid var(--linha); }
@@ -91,12 +105,15 @@ body.ev { margin: 0; background: var(--fundo); color: var(--texto); font: 500 17
 
 /* ───────── Rodapé ───────── */
 .ev-rodape { padding: 44px var(--gutter) 120px; text-align: center; color: var(--seg); font-size: 14px; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--linha); }
-.ev-rodape-local { font-weight: 800; color: var(--texto); font-size: 16px; }
+.ev-rodape { align-items: center; }
+.ev-rodape-logo img { width: 150px; height: auto; margin-bottom: 8px; }
+.ev-rodape-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 6px; }
 .ev-rodape a { font-weight: 700; color: var(--texto); }
+.pn-marca img { width: 150px; height: auto; }
 
 /* ───────── Painel geral ───────── */
 .pn-topo { padding: clamp(40px, 9vw, 80px) var(--gutter) 0; }
-.pn-marca { display: inline-block; font-weight: 800; font-size: 22px; letter-spacing: -.02em; text-decoration: none; margin-bottom: clamp(28px, 7vw, 56px); }
+.pn-marca { display: inline-block; font-weight: 800; margin-bottom: clamp(28px, 7vw, 56px); }
 .pn-filtros { display: grid; gap: 12px; margin: 26px 0 8px; }
 .pn-grade { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 18px var(--gutter) 40px; max-width: calc(1080px + 2 * var(--gutter)); margin: 0 auto; }
 .pn-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 11; padding: 18px; border-radius: 18px; overflow: hidden; text-decoration: none; isolation: isolate; border: 1px solid var(--linha); background: radial-gradient(120% 120% at 0% 0%, #2B2418 0%, var(--fundo-2) 55%, #100E0A 100%); transition: transform .2s ease, border-color .2s; }
@@ -121,7 +138,10 @@ body.ev { margin: 0; background: var(--fundo); color: var(--texto); font: 500 17
 @media (min-width: 900px) {
   .pn-fixo { display: none; }
   .ev-rodape { padding-bottom: 56px; }
-  .ev-linha { flex-direction: row; justify-content: center; gap: 18px; align-items: baseline; }
+  .ev-pilares { grid-template-columns: repeat(3, 1fr); }
+  .ev-acoes .ev-botao { min-width: 260px; }
 }
 @media (min-width: 1000px) { .pn-grade { grid-template-columns: repeat(3, 1fr); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ev-botao, .pn-card { transition: none; } }
+
+@media (max-width: 639px) { .ev-graveno .ev-acoes .ev-botao { width: 100%; } }
