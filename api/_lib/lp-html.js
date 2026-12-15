@@ -80,7 +80,7 @@ function blocoGraveno(origem) {
       <a class="ev-botao" href="${esc(wa(`Oi! Quero a Graveno no meu evento. Origem: ${origem}.`))}" target="_blank" rel="noopener">Quero a Graveno no meu evento</a>
       <a class="ev-botao ev-botao--linha" href="${SITE}">Conhecer a Graveno</a>
     </div>
-    <p class="ev-graveno-insta"><a href="https://instagram.com/gravenobr" target="_blank" rel="noopener">@gravenobr</a> no Instagram</p>
+    <p class="ev-graveno-insta"><a href="https://instagram.com/gravenobr" target="_blank" rel="noopener">@gravenobr</a> no Instagram e no <a href="https://www.youtube.com/@gravenobr/videos" target="_blank" rel="noopener">YouTube</a></p>
   </div>
 </section>`;
 }
