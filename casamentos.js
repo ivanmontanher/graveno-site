@@ -18,6 +18,10 @@
   const zio = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? zonas.add(e.target) : zonas.delete(e.target))); flutuante.classList.toggle("whats-some", zonas.size > 0); });
   document.querySelectorAll("#consultar-data, .rodape").forEach((el) => zio.observe(el));
 
+  /* Vídeos: só um tocando por vez */
+  const videos = [...document.querySelectorAll(".cas-filmes video")];
+  videos.forEach((v) => v.addEventListener("play", () => videos.forEach((o) => { if (o !== v && !o.paused) o.pause(); })));
+
   /* Filtros */
   const fotos = [...document.querySelectorAll(".foto")];
   document.querySelectorAll(".filtro").forEach((b) => b.addEventListener("click", () => {

@@ -178,6 +178,10 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .menu a:hover { opacity: 1; }
 .menu-cta { opacity: 1 !important; color: var(--acento-texto); background: var(--acento); padding: 10px 20px; border-radius: 999px; font-weight: 600; }
 @media (max-width: 960px) { .menu a:not(.menu-cta) { display: none; } }
+.menu a.menu-cas { opacity: 1; border: 1px solid rgb(242 237 228 / .45); padding: 9px 18px; border-radius: 999px; transition: border-color .3s, color .3s; }
+.menu a.menu-cas:hover { border-color: var(--acento); color: var(--acento); }
+@media (max-width: 960px) { .menu a.menu-cas { display: inline-block; } }
+@media (max-width: 760px) { .menu { gap: 10px; } .menu a.menu-cas { padding: 8px 14px; font-size: 13px; } }
 
 /* ───────────────────────── Botões ───────────────────────── */
 .botao {
