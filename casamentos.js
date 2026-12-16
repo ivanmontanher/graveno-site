@@ -41,12 +41,7 @@
     salaAberta = true; previas.forEach((p) => p.pause());
     if (typeof sala.showModal === "function") sala.showModal(); else window.open(b.dataset.video, "_blank");
     tentar(v);
-    /* No celular, filme horizontal vai direto para a tela cheia */
-    if (!b.hasAttribute("data-vertical") && matchMedia("(max-width: 900px)").matches) {
-      try { if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (_) {}
-    }
   });
-  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && sala && sala.open && !sala.classList.contains("vertical") && matchMedia("(max-width: 900px)").matches) sala.close(); });
   const fecharSala = () => { if (sala && sala.open) sala.close(); };
   if (sala) sala.querySelector(".sala-fechar").addEventListener("click", fecharSala);
   if (sala) sala.addEventListener("click", (e) => { if (e.target === sala) fecharSala(); });
