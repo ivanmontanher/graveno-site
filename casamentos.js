@@ -28,6 +28,9 @@
     if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; tentar(v); } else v.pause();
   }), { threshold: 0.35 });
   todos.forEach((v) => vista.observe(v));
+  /* Começa a baixar um pouco antes de aparecer, para tocar na hora */
+  const perto = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.target.preload === "none") e.target.preload = "auto"; }), { rootMargin: "60% 120% 60% 120%" });
+  todos.forEach((v) => perto.observe(v));
   const calarOutros = (atual) => {
     todos.forEach((v) => { if (v !== atual) v.muted = true; });
     reels.forEach((r) => { if (r.querySelector("video") !== atual) { r.classList.remove("com-som"); r.setAttribute("aria-label", r.getAttribute("aria-label").replace("Desligar o som", "Ativar o som")); } });
