@@ -92,7 +92,7 @@ html:not(.cas-js) .revelar { opacity: 1; transform: none; }
 .filme-tela { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 100svh; margin: 0 auto; background: #000; overflow: hidden; }
 .filme-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 .filme-tela::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to top, rgb(0 0 0 / .55), transparent); pointer-events: none; }
-.filme-controles { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(18px, 3vw, 36px); display: flex; gap: 10px; }
+.filme-controles { position: absolute; z-index: 2; left: var(--gutter); bottom: clamp(18px, 3vw, 36px); display: flex; gap: 10px; }
 .filme-botao { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px; border-radius: 999px; background: rgb(14 13 11 / .55); backdrop-filter: blur(10px); border: 1px solid rgb(242 237 228 / .35); color: var(--texto); font: 500 13px/1 var(--fonte-texto); letter-spacing: .04em; transition: background .3s, border-color .3s; }
 .filme-botao:hover { border-color: var(--acento); }
 .filme-botao:focus-visible, .reel:focus-visible .celular-tela { outline: 2px solid var(--acento); outline-offset: 3px; }
