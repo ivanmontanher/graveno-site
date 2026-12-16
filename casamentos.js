@@ -27,8 +27,8 @@
   previas.forEach((v) => { perto.observe(v); vista.observe(v); });
 
   const sala = document.querySelector(".sala");
-  const tela = sala.querySelector(".sala-tela"), credSala = sala.querySelector(".sala-cred");
-  document.addEventListener("click", (ev) => {
+  const tela = sala && sala.querySelector(".sala-tela"), credSala = sala && sala.querySelector(".sala-cred");
+  if (sala) document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-video]");
     if (!b) return;
     ev.preventDefault();
@@ -46,17 +46,17 @@
       try { if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (_) {}
     }
   });
-  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && sala.open && !sala.classList.contains("vertical") && matchMedia("(max-width: 900px)").matches) sala.close(); });
-  const fecharSala = () => { if (sala.open) sala.close(); };
-  sala.querySelector(".sala-fechar").addEventListener("click", fecharSala);
-  sala.addEventListener("click", (e) => { if (e.target === sala) fecharSala(); });
-  sala.addEventListener("close", () => {
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && sala && sala.open && !sala.classList.contains("vertical") && matchMedia("(max-width: 900px)").matches) sala.close(); });
+  const fecharSala = () => { if (sala && sala.open) sala.close(); };
+  if (sala) sala.querySelector(".sala-fechar").addEventListener("click", fecharSala);
+  if (sala) sala.addEventListener("click", (e) => { if (e.target === sala) fecharSala(); });
+  if (sala) sala.addEventListener("close", () => {
     tela.innerHTML = ""; salaAberta = false;
     previas.forEach((p) => { const r = p.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) tentar(p); });
   });
 
   const trilho = document.querySelector(".cas-reels .celulares");
-  document.querySelectorAll(".reels-seta").forEach((s) => s.addEventListener("click", () => {
+  if (trilho) document.querySelectorAll(".reels-seta").forEach((s) => s.addEventListener("click", () => {
     const passo = trilho.querySelector(".celular").getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0);
     trilho.scrollBy({ left: passo * +s.dataset.dir, behavior: "smooth" });
   }));
