@@ -18,9 +18,46 @@
   const zio = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? zonas.add(e.target) : zonas.delete(e.target))); flutuante.classList.toggle("whats-some", zonas.size > 0); });
   document.querySelectorAll("#consultar-data, .rodape").forEach((el) => zio.observe(el));
 
-  /* Vídeos: só um tocando por vez */
-  const videos = [...document.querySelectorAll(".cas-filmes video")];
-  videos.forEach((v) => v.addEventListener("play", () => videos.forEach((o) => { if (o !== v && !o.paused) o.pause(); })));
+  /* Filme e reels: tocam sozinhos (mudos) quando aparecem na tela; um só com som */
+  const filme = document.querySelector(".filme-video");
+  const reels = [...document.querySelectorAll(".reel")];
+  const todos = [filme, ...reels.map((r) => r.querySelector("video"))].filter(Boolean);
+  const tentar = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
+  const vista = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; tentar(v); } else v.pause();
+  }), { threshold: 0.35 });
+  todos.forEach((v) => vista.observe(v));
+  const calarOutros = (atual) => {
+    todos.forEach((v) => { if (v !== atual) v.muted = true; });
+    reels.forEach((r) => { if (r.querySelector("video") !== atual) { r.classList.remove("com-som"); r.setAttribute("aria-label", r.getAttribute("aria-label").replace("Desligar o som", "Ativar o som")); } });
+    if (filme && atual !== filme) botaoSom.setAttribute("aria-pressed", "false");
+  };
+  const botaoSom = document.querySelector(".filme-som");
+  if (filme) {
+    botaoSom.addEventListener("click", () => {
+      const ligar = filme.muted;
+      if (ligar) { calarOutros(filme); filme.currentTime = filme.currentTime < 3 ? 0 : filme.currentTime; }
+      filme.muted = !ligar; tentar(filme);
+      botaoSom.setAttribute("aria-pressed", String(ligar));
+      botaoSom.querySelector("span").textContent = ligar ? "Som ligado" : "Ouvir com som";
+    });
+    document.querySelector(".filme-cheia").addEventListener("click", () => {
+      filme.muted = false; calarOutros(filme); botaoSom.setAttribute("aria-pressed", "true");
+      if (filme.requestFullscreen) filme.requestFullscreen(); else if (filme.webkitEnterFullscreen) filme.webkitEnterFullscreen();
+      tentar(filme);
+    });
+    const barra = document.querySelector(".filme-progresso span");
+    filme.addEventListener("timeupdate", () => { if (filme.duration) barra.style.width = (filme.currentTime / filme.duration) * 100 + "%"; });
+  }
+  reels.forEach((r) => r.addEventListener("click", () => {
+    const v = r.querySelector("video");
+    const ligar = v.muted;
+    if (ligar) calarOutros(v);
+    v.muted = !ligar; tentar(v);
+    r.classList.toggle("com-som", ligar);
+    r.setAttribute("aria-label", r.getAttribute("aria-label").replace(ligar ? "Ativar o som" : "Desligar o som", ligar ? "Desligar o som" : "Ativar o som"));
+  }));
 
   /* Filtros */
   const fotos = [...document.querySelectorAll(".foto")];

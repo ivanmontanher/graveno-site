@@ -72,41 +72,51 @@
     </div>
   </section>
 
-  <section id="filmes" class="cena cas-filmes">
-    <div class="largura">
+  <section id="filmes" class="cas-filmes">
+    <div class="largura filme-cabeca">
       <p class="cred cred--acento">Filme de casamento</p>
       <h2 class="titulo-secao">O filme de <em>Ana Claudia e Gustavo.</em></h2>
-      <figure class="filme-destaque revelar">
-        <div class="filme-tela"><video src="/assets/casamentos/video/filme-ana-claudia-gustavo.mp4" poster="/assets/posters/casamentos/filme-ana-claudia-gustavo.webp" preload="none" controls playsinline width="1920" height="1080" aria-label="Filme de casamento de Ana Claudia e Gustavo"></video></div>
-        <figcaption class="cred">Ana Claudia e Gustavo · 28.11.2026 · Arena Pontel</figcaption>
-      </figure>
-
-      <div class="vlogs-cabeca">
-        <p class="cred cred--acento">Vlogs do nosso time</p>
-        <h3 class="vlogs-titulo">O dia visto de <em>onde a gente está.</em></h3>
-        <p class="lead">Chegar cedo, achar a luz, correr atrás do momento certo. Um pouco dos bastidores de quem cobre o seu casamento.</p>
+    </div>
+    <figure class="filme-destaque">
+      <div class="filme-tela">
+        <video class="filme-video" src="/assets/casamentos/video/filme-ana-claudia-gustavo.mp4" poster="/assets/posters/casamentos/filme-ana-claudia-gustavo.webp" autoplay muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="Filme de casamento de Ana Claudia e Gustavo"></video>
+        <div class="filme-controles">
+          <button type="button" class="filme-botao filme-som" aria-pressed="false"><svg class="ic-mudo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1-2.7-2.7Z"/></svg><svg class="ic-som" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg><span>Ouvir com som</span></button>
+          <button type="button" class="filme-botao filme-cheia" aria-label="Assistir em tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Z"/></svg></button>
+        </div>
+        <div class="filme-progresso" aria-hidden="true"><span></span></div>
       </div>
-      <div class="vlogs">
-        <figure class="vlog">
-          <div class="vlog-tela"><video src="/assets/casamentos/video/civil-pos-wedding.mp4" poster="/assets/posters/casamentos/civil-pos-wedding.webp" preload="none" controls playsinline width="720" height="1280" aria-label="Vlog: Civil e pós-wedding"></video></div>
-          <figcaption class="cred">Civil e pós-wedding</figcaption>
-        </figure>
-        <figure class="vlog">
-          <div class="vlog-tela"><video src="/assets/casamentos/video/arena-pontel.mp4" poster="/assets/posters/casamentos/arena-pontel.webp" preload="none" controls playsinline width="720" height="1280" aria-label="Vlog: Casamento na Arena Pontel"></video></div>
-          <figcaption class="cred">Casamento na Arena Pontel</figcaption>
-        </figure>
-        <figure class="vlog">
-          <div class="vlog-tela"><video src="/assets/casamentos/video/dia-de-casamento.mp4" poster="/assets/posters/casamentos/dia-de-casamento.webp" preload="none" controls playsinline width="720" height="1280" aria-label="Vlog: Dia de casamento"></video></div>
-          <figcaption class="cred">Dia de casamento</figcaption>
-        </figure>
-        <figure class="vlog">
-          <div class="vlog-tela"><video src="/assets/casamentos/video/dois-casamentos.mp4" poster="/assets/posters/casamentos/dois-casamentos.webp" preload="none" controls playsinline width="720" height="1280" aria-label="Vlog: Dois casamentos no mesmo dia"></video></div>
-          <figcaption class="cred">Dois casamentos no mesmo dia</figcaption>
-        </figure>
-        <figure class="vlog">
-          <div class="vlog-tela"><video src="/assets/casamentos/video/casamento-no-campo.mp4" poster="/assets/posters/casamentos/casamento-no-campo.webp" preload="none" controls playsinline width="720" height="1280" aria-label="Vlog: Casamento no campo"></video></div>
-          <figcaption class="cred">Casamento no campo</figcaption>
-        </figure>
+      <figcaption class="largura cred">Ana Claudia e Gustavo · 28.11.2026 · Arena Pontel</figcaption>
+    </figure>
+
+    <div class="largura reels-bloco">
+      <div class="vlogs-cabeca">
+        <p class="cred cred--acento">Reels do nosso time</p>
+        <h3 class="vlogs-titulo">O dia visto de <em>onde a gente está.</em></h3>
+        <p class="lead">Chegar cedo, achar a luz, correr atrás do momento certo. Toque em um reel para ouvir.</p>
+        <a class="botao botao--linha" href="https://instagram.com/gravenobr" target="_blank" rel="noopener">Ver mais no @gravenobr</a>
+      </div>
+      <div class="celulares reels">
+        <button class="celular reel" type="button" aria-label="Ativar o som: Civil e pós-wedding">
+          <span class="celular-tela"><video src="/assets/casamentos/video/civil-pos-wedding.mp4#t=0.1" poster="/assets/posters/casamentos/civil-pos-wedding.webp" muted loop playsinline preload="none" width="720" height="1280"></video><span class="reel-som"><svg class="ic-mudo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1-2.7-2.7Z"/></svg><svg class="ic-som" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></span></span>
+          <span class="cred">Civil e pós-wedding</span>
+        </button>
+        <button class="celular reel" type="button" aria-label="Ativar o som: Casamento na Arena Pontel">
+          <span class="celular-tela"><video src="/assets/casamentos/video/arena-pontel.mp4#t=0.1" poster="/assets/posters/casamentos/arena-pontel.webp" muted loop playsinline preload="none" width="720" height="1280"></video><span class="reel-som"><svg class="ic-mudo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1-2.7-2.7Z"/></svg><svg class="ic-som" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></span></span>
+          <span class="cred">Casamento na Arena Pontel</span>
+        </button>
+        <button class="celular reel" type="button" aria-label="Ativar o som: Dia de casamento">
+          <span class="celular-tela"><video src="/assets/casamentos/video/dia-de-casamento.mp4#t=0.1" poster="/assets/posters/casamentos/dia-de-casamento.webp" muted loop playsinline preload="none" width="720" height="1280"></video><span class="reel-som"><svg class="ic-mudo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1-2.7-2.7Z"/></svg><svg class="ic-som" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></span></span>
+          <span class="cred">Dia de casamento</span>
+        </button>
+        <button class="celular reel" type="button" aria-label="Ativar o som: Dois casamentos no mesmo dia">
+          <span class="celular-tela"><video src="/assets/casamentos/video/dois-casamentos.mp4#t=0.1" poster="/assets/posters/casamentos/dois-casamentos.webp" muted loop playsinline preload="none" width="720" height="1280"></video><span class="reel-som"><svg class="ic-mudo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1-2.7-2.7Z"/></svg><svg class="ic-som" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></span></span>
+          <span class="cred">Dois casamentos no mesmo dia</span>
+        </button>
+        <button class="celular reel" type="button" aria-label="Ativar o som: Casamento no campo">
+          <span class="celular-tela"><video src="/assets/casamentos/video/casamento-no-campo.mp4#t=0.1" poster="/assets/posters/casamentos/casamento-no-campo.webp" muted loop playsinline preload="none" width="720" height="1280"></video><span class="reel-som"><svg class="ic-mudo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1-2.7-2.7Z"/></svg><svg class="ic-som" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></span></span>
+          <span class="cred">Casamento no campo</span>
+        </button>
       </div>
     </div>
   </section>

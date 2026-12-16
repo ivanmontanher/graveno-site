@@ -84,21 +84,57 @@ html:not(.cas-js) .revelar { opacity: 1; transform: none; }
 
 .rodape--cas { padding-bottom: 96px; }
 
-/* Filme em destaque e vlogs */
-.cas-filmes .titulo-secao em { color: var(--acento-suave); }
+/* Filme em destaque: tela cheia de ponta a ponta, toca sozinho */
+.cas-filmes { position: relative; background: var(--fundo); padding: clamp(100px, 16vh, 200px) 0 clamp(110px, 18vh, 200px); }
+.filme-cabeca { padding-inline: var(--gutter); }
+.cas-filmes .titulo-secao em, .vlogs-titulo em { color: var(--acento-suave); }
 .filme-destaque { margin: clamp(36px, 6vh, 64px) 0 0; }
-.filme-tela { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
-.filme-tela video, .vlog-tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
-.filme-destaque figcaption { margin: 16px 0 0; }
-.vlogs-cabeca { margin: clamp(80px, 12vh, 140px) 0 clamp(28px, 4vh, 44px); }
-.vlogs-titulo { font: 400 clamp(36px, 4.4vw, 72px)/1 var(--fonte-titulo); letter-spacing: -.015em; margin: 0 0 .4em; }
-.vlogs-titulo em { color: var(--acento-suave); }
-.vlogs { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(12px, 1.4vw, 22px); }
-.vlog { margin: 0; }
-.vlog-tela { position: relative; aspect-ratio: 9 / 16; background: var(--fundo-2); overflow: hidden; border-radius: 14px; }
-.vlog figcaption { margin: 12px 0 0; font-size: 10px; letter-spacing: .2em; }
-@media (max-width: 1000px) {
-  .vlogs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 8px; scrollbar-width: none; }
-  .vlogs::-webkit-scrollbar { display: none; }
-  .vlog { flex: 0 0 min(62vw, 260px); scroll-snap-align: start; }
+.filme-tela { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 100svh; margin: 0 auto; background: #000; overflow: hidden; }
+.filme-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.filme-tela::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to top, rgb(0 0 0 / .55), transparent); pointer-events: none; }
+.filme-controles { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(18px, 3vw, 36px); display: flex; gap: 10px; }
+.filme-botao { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px; border-radius: 999px; background: rgb(14 13 11 / .55); backdrop-filter: blur(10px); border: 1px solid rgb(242 237 228 / .35); color: var(--texto); font: 500 13px/1 var(--fonte-texto); letter-spacing: .04em; transition: background .3s, border-color .3s; }
+.filme-botao:hover { border-color: var(--acento); }
+.filme-botao:focus-visible, .reel:focus-visible .celular-tela { outline: 2px solid var(--acento); outline-offset: 3px; }
+.filme-botao svg { width: 20px; height: 20px; }
+.filme-cheia { padding: 0; width: 46px; justify-content: center; }
+.ic-som { display: none; }
+[aria-pressed="true"] .ic-som, .reel.com-som .ic-som { display: block; }
+[aria-pressed="true"] .ic-mudo, .reel.com-som .ic-mudo { display: none; }
+.filme-progresso { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(242 237 228 / .12); }
+.filme-progresso span { display: block; height: 100%; width: 0; background: var(--acento); }
+.filme-destaque figcaption { margin: 16px auto 0; padding-inline: var(--gutter); }
+@media (max-width: 760px) {
+  .filme-botao span { display: none; }
+  .filme-som { padding: 0; width: 46px; justify-content: center; }
+}
+
+/* Reels: celulares que tocam sozinhos, como na home */
+.reels-bloco { padding-inline: var(--gutter); margin-top: clamp(100px, 16vh, 180px); }
+.vlogs-cabeca { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 clamp(32px, 6vw, 100px); align-items: end; margin-bottom: clamp(48px, 8vh, 96px); }
+.vlogs-cabeca .cred { grid-column: 1 / -1; }
+.vlogs-cabeca .vlogs-titulo { margin: 0; }
+.vlogs-cabeca .lead { margin: 0; }
+.vlogs-cabeca .botao { grid-column: 2; justify-self: start; }
+.vlogs-titulo { font: 400 clamp(40px, 4.6vw, 80px)/.98 var(--fonte-titulo); letter-spacing: -.015em; margin: 0 0 .4em; }
+.vlogs-cabeca .botao { margin-top: 20px; }
+.reels { grid-template-columns: repeat(5, 1fr); align-items: start; }
+.reels { padding-bottom: 72px; }
+.reels .celular:nth-child(2), .reels .celular:nth-child(4) { transform: translateY(72px); }
+.reel .celular-tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel .celular-tela { transition: transform .5s var(--ease), box-shadow .5s; }
+.reel:hover .celular-tela { transform: scale(1.03); }
+.reel.com-som .celular-tela { box-shadow: 0 30px 80px rgb(0 0 0 / .5), inset 0 0 0 5px #000, 0 0 0 2px var(--acento); }
+.reel-som { position: absolute; z-index: 3; right: 12px; bottom: 12px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / .5); backdrop-filter: blur(6px); color: #fff; }
+.reel-som svg { width: 18px; height: 18px; }
+@media (max-width: 900px) {
+  .vlogs-cabeca { grid-template-columns: 1fr; }
+  .vlogs-cabeca .lead { margin-top: 16px; }
+  .vlogs-cabeca .botao { grid-column: 1; }
+}
+@media (max-width: 900px) {
+  .reels { display: flex; scroll-padding-inline: var(--gutter); }
+  .reels .celular { flex: 0 0 64%; }
+  .reels .celular:nth-child(n) { transform: none; }
+  .reels { padding-bottom: 8px; }
 }
