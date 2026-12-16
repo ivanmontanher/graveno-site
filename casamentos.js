@@ -20,46 +20,41 @@
 
   /* Filme e reels: tocam sozinhos (mudos) quando aparecem na tela; um só com som */
   const filme = document.querySelector(".filme-video");
+  const botaoSom = document.querySelector(".filme-som");
+  const rotulo = document.querySelector(".filme-rotulo");
   const reels = [...document.querySelectorAll(".reel")];
   const todos = [filme, ...reels.map((r) => r.querySelector("video"))].filter(Boolean);
   const tentar = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
-  const vista = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; tentar(v); } else v.pause();
-  }), { threshold: 0.35 });
-  todos.forEach((v) => vista.observe(v));
-  /* Começa a baixar um pouco antes de aparecer, para tocar na hora */
   const perto = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.target.preload === "none") e.target.preload = "auto"; }), { rootMargin: "60% 120% 60% 120%" });
-  todos.forEach((v) => perto.observe(v));
+  const vista = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? tentar(e.target) : e.target.pause())), { threshold: 0.35 });
+  todos.forEach((v) => { perto.observe(v); vista.observe(v); });
+  const marcarFilme = (ligado) => {
+    if (!filme) return;
+    botaoSom.setAttribute("aria-pressed", String(ligado));
+    botaoSom.setAttribute("aria-label", ligado ? "Desligar o som do filme" : "Ouvir o filme com som");
+    rotulo.textContent = ligado ? "Som ligado · toque para pausar o som" : "Ouvir com som";
+    rotulo.classList.toggle("ligado", ligado);
+  };
   const calarOutros = (atual) => {
     todos.forEach((v) => { if (v !== atual) v.muted = true; });
-    reels.forEach((r) => { if (r.querySelector("video") !== atual) { r.classList.remove("com-som"); r.setAttribute("aria-label", r.getAttribute("aria-label").replace("Desligar o som", "Ativar o som")); } });
-    if (filme && atual !== filme) botaoSom.setAttribute("aria-pressed", "false");
+    reels.forEach((r) => { if (r.querySelector("video") !== atual) r.classList.remove("com-som"); });
+    if (atual !== filme) marcarFilme(false);
   };
-  const botaoSom = document.querySelector(".filme-som");
-  if (filme) {
-    botaoSom.addEventListener("click", () => {
-      const ligar = filme.muted;
-      if (ligar) { calarOutros(filme); filme.currentTime = filme.currentTime < 3 ? 0 : filme.currentTime; }
-      filme.muted = !ligar; tentar(filme);
-      botaoSom.setAttribute("aria-pressed", String(ligar));
-      botaoSom.querySelector("span").textContent = ligar ? "Som ligado" : "Ouvir com som";
-    });
-    document.querySelector(".filme-cheia").addEventListener("click", () => {
-      filme.muted = false; calarOutros(filme); botaoSom.setAttribute("aria-pressed", "true");
-      if (filme.requestFullscreen) filme.requestFullscreen(); else if (filme.webkitEnterFullscreen) filme.webkitEnterFullscreen();
-      tentar(filme);
-    });
-    const barra = document.querySelector(".filme-progresso span");
-    filme.addEventListener("timeupdate", () => { if (filme.duration) barra.style.width = (filme.currentTime / filme.duration) * 100 + "%"; });
-  }
+  if (filme) botaoSom.addEventListener("click", () => {
+    const ligar = filme.muted;
+    if (ligar) calarOutros(filme);
+    filme.muted = !ligar; tentar(filme); marcarFilme(ligar);
+  });
   reels.forEach((r) => r.addEventListener("click", () => {
-    const v = r.querySelector("video");
-    const ligar = v.muted;
+    const v = r.querySelector("video"), ligar = v.muted;
     if (ligar) calarOutros(v);
     v.muted = !ligar; tentar(v);
     r.classList.toggle("com-som", ligar);
-    r.setAttribute("aria-label", r.getAttribute("aria-label").replace(ligar ? "Ativar o som" : "Desligar o som", ligar ? "Desligar o som" : "Ativar o som"));
+  }));
+  const trilho = document.querySelector(".cas-reels .celulares");
+  document.querySelectorAll(".reels-seta").forEach((s) => s.addEventListener("click", () => {
+    const passo = trilho.querySelector(".celular").getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0);
+    trilho.scrollBy({ left: passo * +s.dataset.dir, behavior: "smooth" });
   }));
 
   /* Filtros */
