@@ -18,39 +18,43 @@
   const zio = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? zonas.add(e.target) : zonas.delete(e.target))); flutuante.classList.toggle("whats-some", zonas.size > 0); });
   document.querySelectorAll("#consultar-data, .rodape").forEach((el) => zio.observe(el));
 
-  /* Filme e reels: tocam sozinhos (mudos) quando aparecem na tela; um só com som */
-  const filme = document.querySelector(".filme-video");
-  const botaoSom = document.querySelector(".filme-som");
-  const rotulo = document.querySelector(".filme-rotulo");
-  const reels = [...document.querySelectorAll(".reel")];
-  const todos = [filme, ...reels.map((r) => r.querySelector("video"))].filter(Boolean);
+  /* Prévias leves tocam sozinhas (mudas) quando aparecem; o toque abre a sala com som */
+  const previas = [...document.querySelectorAll(".obra-quadro video, .reel video")];
   const tentar = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
-  const perto = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.target.preload === "none") e.target.preload = "auto"; }), { rootMargin: "60% 120% 60% 120%" });
-  const vista = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? tentar(e.target) : e.target.pause())), { threshold: 0.35 });
-  todos.forEach((v) => { perto.observe(v); vista.observe(v); });
-  const marcarFilme = (ligado) => {
-    if (!filme) return;
-    botaoSom.setAttribute("aria-pressed", String(ligado));
-    botaoSom.setAttribute("aria-label", ligado ? "Desligar o som do filme" : "Ouvir o filme com som");
-    rotulo.textContent = ligado ? "Som ligado · toque para pausar o som" : "Ouvir com som";
-    rotulo.classList.toggle("ligado", ligado);
-  };
-  const calarOutros = (atual) => {
-    todos.forEach((v) => { if (v !== atual) v.muted = true; });
-    reels.forEach((r) => { if (r.querySelector("video") !== atual) r.classList.remove("com-som"); });
-    if (atual !== filme) marcarFilme(false);
-  };
-  if (filme) botaoSom.addEventListener("click", () => {
-    const ligar = filme.muted;
-    if (ligar) calarOutros(filme);
-    filme.muted = !ligar; tentar(filme); marcarFilme(ligar);
+  let salaAberta = false;
+  const perto = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.target.preload === "none") e.target.preload = "auto"; }), { rootMargin: "50% 100% 50% 100%" });
+  const vista = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting && !salaAberta ? tentar(e.target) : e.target.pause())), { threshold: 0.3 });
+  previas.forEach((v) => { perto.observe(v); vista.observe(v); });
+
+  const sala = document.querySelector(".sala");
+  const tela = sala.querySelector(".sala-tela"), credSala = sala.querySelector(".sala-cred");
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-video]");
+    if (!b) return;
+    ev.preventDefault();
+    const v = document.createElement("video");
+    v.src = b.dataset.video; v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute("playsinline", ""); v.setAttribute("aria-label", b.dataset.cred || "Vídeo");
+    tela.innerHTML = ""; tela.appendChild(v);
+    credSala.textContent = b.dataset.cred || "";
+    sala.classList.toggle("vertical", b.hasAttribute("data-vertical"));
+    salaAberta = true; previas.forEach((p) => p.pause());
+    if (typeof sala.showModal === "function") sala.showModal(); else window.open(b.dataset.video, "_blank");
+    tentar(v);
+    /* No celular, filme horizontal vai direto para a tela cheia */
+    if (!b.hasAttribute("data-vertical") && matchMedia("(max-width: 900px)").matches) {
+      try { if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (_) {}
+    }
   });
-  reels.forEach((r) => r.addEventListener("click", () => {
-    const v = r.querySelector("video"), ligar = v.muted;
-    if (ligar) calarOutros(v);
-    v.muted = !ligar; tentar(v);
-    r.classList.toggle("com-som", ligar);
-  }));
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && sala.open && !sala.classList.contains("vertical") && matchMedia("(max-width: 900px)").matches) sala.close(); });
+  const fecharSala = () => { if (sala.open) sala.close(); };
+  sala.querySelector(".sala-fechar").addEventListener("click", fecharSala);
+  sala.addEventListener("click", (e) => { if (e.target === sala) fecharSala(); });
+  sala.addEventListener("close", () => {
+    tela.innerHTML = ""; salaAberta = false;
+    previas.forEach((p) => { const r = p.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) tentar(p); });
+  });
+
   const trilho = document.querySelector(".cas-reels .celulares");
   document.querySelectorAll(".reels-seta").forEach((s) => s.addEventListener("click", () => {
     const passo = trilho.querySelector(".celular").getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0);

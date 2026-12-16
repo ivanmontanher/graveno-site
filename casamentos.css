@@ -88,8 +88,6 @@ html:not(.cas-js) .revelar { opacity: 1; transform: none; }
 .cas-vitrine .titulo-secao em { color: var(--acento-suave); }
 .cas-vitrine .lead { margin-top: 18px; }
 .filme-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
-.cas-vitrine .obra-legenda .obra-play { pointer-events: none; }
-.cas-vitrine .obra-play.ligado::before { border: 0; width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; box-sizing: border-box; }
 
 /* Reels: mesmo componente de celulares da home (.criativos / .celular) */
 .cas-reels .titulo-secao em { color: var(--acento-suave); }
@@ -99,12 +97,6 @@ html:not(.cas-js) .revelar { opacity: 1; transform: none; }
 .reels-seta:focus-visible, .reel:focus-visible .celular-tela { outline: 2px solid var(--acento); outline-offset: 3px; }
 .reels-acoes .botao { margin-left: 6px; }
 .reel .celular-tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.reel-som { position: absolute; z-index: 3; right: 12px; bottom: 12px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / .5); backdrop-filter: blur(6px); color: #fff; }
-.reel-som svg { width: 17px; height: 17px; }
-.ic-som { display: none; }
-.reel.com-som .ic-som { display: block; }
-.reel.com-som .ic-mudo { display: none; }
-.reel.com-som .celular-tela { border-color: var(--acento); }
 @media (min-width: 901px) {
   /* 3 celulares visíveis, do mesmo tamanho da home; os outros deslizam */
   .cas-reels .celulares { --g: clamp(12px, 1.6vw, 24px); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--g)) / 3); gap: var(--g); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 56px 0 24px; margin: -56px 0 -24px; }
@@ -119,3 +111,6 @@ html:not(.cas-js) .revelar { opacity: 1; transform: none; }
 }
 .cas-reels .criativos { margin-top: 0; }
 @media (min-width: 761px) { .cas-vitrine .obra-info { right: calc(var(--gutter) + 76px); } }
+.cas-vitrine .obra-abrir { z-index: 4; }
+.cas-vitrine .obra:hover .obra-play { text-decoration: underline; text-underline-offset: 6px; }
+.sala-tela video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
